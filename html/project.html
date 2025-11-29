@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Anshika Singh — Premium Portfolio</title>
+<meta name="description" content="Anshika Singh — Web Developer. Advanced portfolio with glassmorphism, 3D project cards, and responsive layout — pure HTML & CSS." />
+<style>
+/* =========================
+   Advanced Portfolio — CSS
+   Glassmorphism + 3D Effects
+   Pure HTML + CSS (no JS)
+   ========================= */
+
+/* -------- VARIABLES -------- */
+:root{
+  --bg:#0f1724;               /* deep background */
+  --bg-2:#0b1220;
+  --glass-1: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.04);
+  --accent-1: linear-gradient(135deg,#7c5cff 0%, #5de1d8 100%);
+  --accent-2: linear-gradient(135deg,#ff7ab6 0%, #6c5ce7 100%);
+  --muted:#98a0aa;
+  --text:#e6eef6;
+  --card-radius:18px;
+  --glass-blur: 10px;
+  --nav-height:72px;
+  --max-width:1200px;
+  --shadow-1: 0 8px 30px rgba(2,6,23,0.6);
+  --glass-border: rgba(255,255,255,0.06);
+  --glass-stroke: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  --focus: 3px solid rgba(124,92,255,0.25);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root { --reduce-motion: 1; }
+}
+
+/* -------- Base / Reset -------- */
+* {box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+html,body{height:100%;}
+body{
+  margin:0;
+  background: radial-gradient(1000px 800px at 10% 10%, rgba(124,92,255,0.08), transparent 8%),
+              radial-gradient(900px 700px at 90% 90%, rgba(93,225,216,0.06), transparent 8%),
+              linear-gradient(180deg,var(--bg),var(--bg-2));
+  color:var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.5;
+  -webkit-font-variant-ligatures: contextual;
+  padding-bottom:4rem;
+  scroll-behavior:smooth;
+}
+
+/* Container */
+.container{
+  width:90%;
+  max-width:var(--max-width);
+  margin:0 auto;
+}
+
+/* -------- NAV -------- */
+.header {
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:var(--nav-height);
+  display:flex;
+  align-items:center;
+  backdrop-filter: blur(6px) saturate(120%);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  box-shadow: 0 6px 24px rgba(2,6,23,0.45);
+}
+.header .container { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+
+/* Brand */
+.brand {
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+  text-decoration:none;
+  color:var(--text);
+}
+.brand .logo {
+  width:46px; height:46px;
+  border-radius:10px;
+  background: linear-gradient(135deg,#ffffff11,#ffffff07);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: inset 0 -6px 18px rgba(0,0,0,0.3);
+  font-weight:800; font-size:0.9rem; color:var(--text);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.brand .title { font-weight:700; letter-spacing:-0.2px; font-size:1rem; }
+.brand .subtitle { font-size:0.78rem; color:var(--muted); margin-top:2px; }
+
+/* Desktop nav links */
+.navlinks {
+  display:flex; align-items:center; gap:1rem;
+}
+.navlinks a {
+  color:var(--text);
+  text-decoration:none;
+  padding:0.5rem 0.75rem;
+  font-weight:600;
+  border-radius:10px;
+  transition: transform .18s ease, background .18s ease;
+}
+.navlinks a:hover,
+.navlinks a:focus { transform: translateY(-3px); background: rgba(255,255,255,0.02); outline: none; }
+.cta {
+  padding:0.6rem 1rem;
+  background:var(--accent-1);
+  color:#021120;
+  border-radius:12px;
+  font-weight:800;
+  box-shadow: 0 8px 30px rgba(124,92,255,0.12);
+  text-decoration:none;
+}
+
+/* Mobile hamburger (checkbox hack) */
+.menu-toggle { display:none; }
+.menu-btn {
+  display:none;
+  width:46px; height:46px; border-radius:10px;
+  align-items:center; justify-content:center; cursor:pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* -------- HERO -------- */
+.hero {
+  padding: 6rem 0 4rem 0;
+  position:relative;
+  overflow:visible;
+}
+.hero-inner {
+  display:grid;
+  grid-template-columns: 1fr;
+  gap:2rem;
+  align-items:center;
+  position:relative;
+}
+@media(min-width:920px){
+  .hero-inner { grid-template-columns: 1fr 420px; gap:3rem; align-items:center; }
+}
+.hero-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  border-radius: var(--card-radius);
+  padding:2.2rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  backdrop-filter: blur(var(--glass-blur)) saturate(120%);
+  box-shadow: var(--shadow-1);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Hero content */
+.h-intro { font-size:1rem; color:var(--muted); margin-bottom:0.6rem; }
+.h-title {
+  font-size:2.05rem; line-height:1.03; margin:0 0 0.5rem 0; font-weight:800;
+  letter-spacing:-0.6px;
+}
+@media(min-width:920px){ .h-title { font-size:2.6rem; } }
+.h-sub { color:#c8d6df; margin-bottom:1.2rem; max-width:48ch; }
+
+/* Typed-like pill (pure CSS) */
+.h-roles { display:flex; gap:0.6rem; align-items:center; margin-bottom:1rem; flex-wrap:wrap; }
+.role-pill {
+  padding:0.45rem 0.9rem; border-radius:999px; background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  font-weight:700; color:var(--text); font-size:0.9rem;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* Buttons row */
+.hero-actions { display:flex; gap:0.8rem; align-items:center; margin-top:0.6rem; }
+.btn {
+  padding:0.6rem 1rem; border-radius:12px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:0.6rem;
+  border:1px solid rgba(255,255,255,0.04);
+}
+.btn-primary { background:var(--accent-2); color:#0b0b10; box-shadow: 0 8px 30px rgba(108,92,231,0.12); }
+.btn-ghost { background:transparent; color:var(--text); }
+
+/* Right hero: profile preview with frosted avatar & stats */
+.hero-preview {
+  display:flex; flex-direction:column; align-items:center; gap:1.2rem;
+  text-align:center;
+}
+
+/* Floating avatar */
+.avatar {
+  width:160px; height:160px; border-radius:18px;
+  background: linear-gradient(135deg,#ffffff10,#00000015);
+  border:1px solid rgba(255,255,255,0.06);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.35rem;
+  box-shadow: 0 18px 40px rgba(2,6,23,0.7);
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle avatar shimmer */
+.avatar::after{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(120deg, transparent 40%, rgba(255,255,255,0.03) 50%, transparent 60%);
+  transform: translateX(-60%) translateY(-10%) rotate(-12deg);
+  transition: transform 700ms ease;
+}
+.avatar:hover::after { transform: translateX(60%) translateY(10%) rotate(-12deg); }
+
+/* stats */
+.stats { display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; }
+.stat {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:0.6rem 0.9rem; border-radius:12px; font-weight:700; color:var(--text); border:1px solid rgba(255,255,255,0.03);
+}
+
+/* -------- FEATURE / SKILLS -------- */
+.features {
+  margin-top:2.5rem;
+  display:grid; gap:1rem;
+}
+.feature-grid {
+  display:grid; grid-template-columns: repeat(1,1fr); gap:1rem;
+}
+@media(min-width:840px){ .feature-grid { grid-template-columns: repeat(3,1fr); } }
+
+.feature {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px; padding:1rem; border:1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(8px);
+  transition: transform .22s cubic-bezier(.2,.9,.3,1), box-shadow .22s ease;
+}
+.feature:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(2,6,23,0.6); }
+.feature h4 { margin:0 0 .4rem 0; font-size:1.05rem; color:var(--text); }
+.feature p { margin:0; color:var(--muted); font-size:0.95rem; }
+
+/* skill chips */
+.chips { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.8rem; }
+.chips .chip {
+  padding:0.4rem 0.8rem; border-radius:999px; font-weight:700; font-size:0.82rem;
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03); color:var(--text);
+}
+
+/* -------- PROJECTS (3D CARDS) -------- */
+.projects {
+  margin-top:3.5rem;
+}
+.projects-grid {
+  display:grid; gap:1.2rem; grid-template-columns: repeat(1, 1fr);
+}
+@media(min-width:900px){ .projects-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* 3D scene wrapper — creates perspective */
+.project-scene {
+  perspective: 1200px;
+  position:relative;
+}
+.project-card-3d {
+  transform-style: preserve-3d;
+  transition: transform .35s cubic-bezier(.18,.9,.32,1), box-shadow .35s ease;
+  border-radius:16px;
+  height: 320px;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:1.4rem;
+  border:1px solid rgba(255,255,255,0.04);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: 0 20px 50px rgba(2,6,23,0.6);
+  overflow:hidden;
+}
+
+/* subtle inner layers to produce depth */
+.project-card-3d .layer {
+  position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+}
+.project-card-3d .layer.bg-accent {
+  background: radial-gradient(600px 300px at 10% 20%, rgba(124,92,255,0.09), transparent 10%),
+              radial-gradient(500px 260px at 90% 90%, rgba(93,225,216,0.06), transparent 8%);
+  mix-blend-mode: screen; opacity:0.9;
+  transform: translateZ(-60px) scale(1.12);
+}
+
+/* content sits above layers */
+.project-content { position:relative; z-index:3; display:flex; flex-direction:column; gap:0.6rem; }
+
+/* Titles and tags */
+.project-title { font-size:1.15rem; font-weight:800; margin:0; color:var(--text); }
+.project-desc { color:var(--muted); margin-top:0.3rem; font-size:0.95rem; }
+.project-tags { margin-top:auto; display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; }
+
+/* 3D hover tilt effect — CSS only using transform on parent on :hover */
+/* We'll also create a fake cursor-follow tilt using :hover combined with transform */
+.project-scene:hover .project-card-3d { transform: rotateX(6deg) rotateY(-6deg) translateY(-8px) scale(1.02); box-shadow: 0 40px 80px rgba(2,6,23,0.7); }
+.project-card-3d:hover { transform: rotateX(8deg) rotateY(-8deg) translateY(-12px) scale(1.035); }
+
+/* micro-button */
+.project-btn {
+  padding:0.5rem 0.85rem; border-radius:10px; font-weight:800; font-size:0.9rem; text-decoration:none;
+  background: linear-gradient(90deg,#ffffff08,#ffffff05);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* -------- CONTACT & FOOTER -------- */
+.contact {
+  margin-top:3.5rem;
+  display:grid; gap:1.2rem;
+  grid-template-columns: 1fr;
+}
+@media(min-width:900px){ .contact { grid-template-columns: 1fr 460px; gap:2rem; } }
+
+.contact-card {
+  padding:1.4rem; border-radius:14px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.03); backdrop-filter: blur(8px);
+}
+.contact-form label { font-weight:700; display:block; margin-bottom:0.4rem; color:var(--text); }
+.contact-form input, .contact-form textarea {
+  width:100%; padding:0.75rem; border-radius:10px; border:1px solid rgba(255,255,255,0.04);
+  background:transparent; color:var(--text); resize:vertical; margin-bottom:0.8rem;
+}
+.contact-form button {
+  width:100%; padding:0.85rem; border-radius:12px; border: none; font-weight:800;
+  background:var(--accent-1); color:#021120; cursor:pointer;
+}
+
+/* footer */
+.footer {
+  margin-top:3.5rem; padding:2rem 0; text-align:center; color:var(--muted); font-size:0.95rem;
+}
+
+/* -------- FLOATING BLOBS (decorative) -------- */
+.blob {
+  position:absolute; border-radius:999px; filter: blur(36px); opacity:0.14; pointer-events:none;
+  mix-blend-mode: screen; transform-origin:center;
+}
+.blob.b1 { width:420px; height:420px; left:-8%; top:6%; background: linear-gradient(135deg,#7c5cff 0%, #6c5ce7 60%); }
+.blob.b2 { width:360px; height:360px; right:-6%; bottom:-8%; background: linear-gradient(135deg,#5de1d8 0%, #4ec5c0 60%); }
+.blob.b3 { width:220px; height:220px; left:50%; top:-6%; background: linear-gradient(135deg,#ff7ab6 0%, #ff9aa8 60%); }
+
+/* subtle floating animations */
+@keyframes floaty {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+.blob { animation: floaty 10s ease-in-out infinite; }
+.blob.b2 { animation-duration: 14s; }
+.blob.b3 { animation-duration: 12s; }
+
+/* -------- Responsive & Accessibility -------- */
+@media(max-width:920px){
+  .navlinks { display:none; }
+  .menu-btn { display:flex; }
+  .hero-inner { grid-template-columns:1fr; }
+  .avatar { width:120px; height:120px; }
+}
+
+/* Mobile menu content (checkbox hack) */
+.menu-toggle { display:none; }
+.mobile-menu {
+  position:fixed; inset:var(--nav-height) 0 0 0; background: linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.92));
+  backdrop-filter: blur(8px);
+  transform: translateY(-8px) scaleY(0.98);
+  opacity:0; pointer-events:none;
+  transition: opacity .28s ease, transform .28s cubic-bezier(.2,.9,.3,1);
+}
+.menu-toggle:checked ~ .mobile-menu {
+  opacity:1; pointer-events:auto; transform: none;
+  box-shadow: 0 40px 120px rgba(2,6,23,0.8);
+}
+.mobile-menu nav { display:flex; flex-direction:column; gap:0.6rem; padding:1rem; max-width:420px; margin:1rem auto; }
+.mobile-menu a { color:var(--text); text-decoration:none; padding:0.95rem; border-radius:10px; font-weight:700; background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); }
+
+/* accessibility: focus visible */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: none; box-shadow: var(--focus); border-radius:10px;
+}
+
+/* Reduced motion: reduce animations */
+@media (prefers-reduced-motion: reduce){
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .blob { filter: blur(24px); }
+}
+
+/* Small helper */
+.kicker { color:var(--muted); font-weight:700; letter-spacing:1px; font-size:0.78rem; text-transform:uppercase; }
+
+</style>
+</head>
+<body>
+  <!-- Decorative blobs -->
+  <div class="blob b1" aria-hidden="true"></div>
+  <div class="blob b2" aria-hidden="true"></div>
+  <div class="blob b3" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="header" role="banner" aria-label="Site header">
+    <div class="container">
+      <a class="brand" href="#top">
+        <div class="logo" aria-hidden="true">AS</div>
+        <div>
+          <div class="title">Anshika Singh</div>
+          <div class="subtitle">Web Developer</div>
+        </div>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="navlinks" role="navigation" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="cta">Hire Me</a>
+      </nav>
+
+      <!-- Mobile hamburger — checkbox hack -->
+      <label class="menu-btn" for="menu-toggle" title="Open menu" aria-hidden="false">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="18" height="2" rx="1" fill="white" />
+          <rect y="5" width="18" height="2" rx="1" fill="white" opacity="0.85" />
+          <rect y="10" width="18" height="2" rx="1" fill="white" opacity="0.7" />
+        </svg>
+      </label>
+      <input id="menu-toggle" class="menu-toggle" type="checkbox" aria-hidden="false" />
+
+      <!-- Mobile menu -->
+      <div class="mobile-menu" aria-hidden="false">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="cta">Hire Me</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="container" id="top" role="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-card" aria-hidden="false">
+          <div class="h-intro kicker">Hello — I build clean interfaces</div>
+          <h1 id="hero-heading" class="h-title">I'm <span style="color:transparent; background:linear-gradient(90deg,#fff,#fff); -webkit-background-clip:text; background-clip:text;">Anshika</span> — Frontend Developer</h1>
+          <p class="h-sub">I create performant, accessible web experiences. I specialize in semantic HTML, advanced CSS techniques, and crisp UI/UX — all without JavaScript when possible.</p>
+
+          <div class="h-roles" aria-hidden="true">
+            <div class="role-pill">HTML5</div>
+            <div class="role-pill">CSS3 (Grid & Flex)</div>
+            <div class="role-pill">Glassmorphism</div>
+            <div class="role-pill">3D UI Effects</div>
+            <div class="role-pill">Responsive Design</div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" aria-label="View projects">View Projects</a>
+            <a class="btn btn-ghost" href="#contact" aria-label="Contact me">Contact</a>
+          </div>
+        </div>
+
+        <aside class="hero-preview" aria-hidden="false">
+          <div class="avatar" role="img" aria-label="Anshika Singh — Avatar">
+            A S
+          </div>
+          <div class="stats" aria-hidden="true">
+            <div class="stat">4+ Projects</div>
+            <div class="stat">100% HTML & CSS</div>
+            <div class="stat">College-ready</div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- small features under hero -->
+      <div class="features container" aria-hidden="true">
+        <div class="feature-grid" role="list">
+          <div class="feature" role="listitem">
+            <h4>Performance-first</h4>
+            <p>Semantic markup and minimal, efficient CSS to ensure fast load times and small footprint.</p>
+            <div class="chips">
+              <div class="chip">Mobile-first</div>
+              <div class="chip">Accessible</div>
+            </div>
+          </div>
+
+          <div class="feature" role="listitem">
+            <h4>Polished UI</h4>
+            <p>Glass layers, subtle gradients, and consistent spacing to create a refined visual language.</p>
+            <div class="chips">
+              <div class="chip">Design System</div>
+              <div class="chip">Typographic Scale</div>
+            </div>
+          </div>
+
+          <div class="feature" role="listitem">
+            <h4>3D Interactions</h4>
+            <p>CSS-only tilt and layered depth to give project previews a tactile, premium feel.</p>
+            <div class="chips">
+              <div class="chip">Parallax-like</div>
+              <div class="chip">Hover Depth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container" aria-labelledby="about-heading" style="margin-top:2.5rem;">
+      <h2 id="about-heading" style="font-size:1.15rem; margin-bottom:0.6rem;">About</h2>
+      <div class="hero-card" style="padding:1.6rem;">
+        <p style="color:var(--muted); margin-bottom:0.8rem;">
+          I'm an ambitious web developer focused on delivering accessible, performant, and elegant front-end experiences. I strongly believe in the power of semantic HTML and advanced CSS to create reliable and maintainable UI without over-reliance on JavaScript.
+        </p>
+        <p style="margin-bottom:0.8rem;">
+          This portfolio demonstrates advanced CSS techniques — glassmorphism, layered gradients, 3D card effects, and responsive layout patterns — all written to be college-grade and industry clean.
+        </p>
+        <p style="color:var(--muted); font-size:0.95rem;">
+          <strong>Goals:</strong> Learn modern frameworks like React/Next, contribute to open-source UI, and build production-ready responsive components.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container" style="margin-top:2rem;">
+      <h2 style="font-size:1.15rem; margin-bottom:0.6rem;">Skills</h2>
+      <div class="feature-grid" style="margin-bottom:1rem;">
+        <div class="feature">
+          <h4>Core</h4>
+          <p>HTML5, Semantic Markup, Accessibility (aria), Clean BEM-like CSS organization.</p>
+          <div class="chips">
+            <div class="chip">HTML</div><div class="chip">CSS</div><div class="chip">Responsive</div>
+          </div>
+        </div>
+        <div class="feature">
+          <h4>Layout & Visuals</h4>
+          <p>CSS Grid, Flexbox, Custom Properties, Glassmorphism, Gradients & Shadows.</p>
+          <div class="chips"><div class="chip">Grid</div><div class="chip">Flexbox</div><div class="chip">Animations</div></div>
+        </div>
+        <div class="feature">
+          <h4>Extras</h4>
+          <p>Basic Python for scripting, design sensibilities, and version control basics.</p>
+          <div class="chips"><div class="chip">Python</div><div class="chip">Git</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="container projects" aria-labelledby="projects-heading" style="margin-top:1.6rem;">
+      <h2 id="projects-heading" style="font-size:1.15rem; margin-bottom:0.8rem;">Projects</h2>
+
+      <div class="projects-grid" role="list">
+        <!-- Project 1 -->
+        <div class="project-scene" role="listitem" aria-label="Responsive Landing Page project">
+          <div class="project-card-3d" style="position:relative;">
+            <div class="layer bg-accent" aria-hidden="true"></div>
+            <div class="project-content">
+              <h3 class="project-title">Responsive Landing Page</h3>
+              <p class="project-desc">A pixel-perfect, mobile-first landing page using advanced CSS Grid, optimized for performance and accessibility.</p>
+              <div class="project-tags" aria-hidden="true">
+                <span class="chip">HTML5</span>
+                <span class="chip">CSS Grid</span>
+                <span class="chip">Mobile-first</span>
+              </div>
+              <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+                <a class="project-btn" href="#" aria-label="Open demo">View Demo</a>
+                <a class="project-btn" href="#" aria-label="Open code">Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-scene" role="listitem" aria-label="Personal Portfolio project">
+          <div class="project-card-3d" style="position:relative;">
+            <div class="layer bg-accent" aria-hidden="true"></div>
+            <div class="project-content">
+              <h3 class="project-title">Personal Portfolio</h3>
+              <p class="project-desc">A modern portfolio template focused on typography, rhythm, and modular components — pure HTML & CSS.</p>
+              <div class="project-tags" aria-hidden="true">
+                <span class="chip">UI</span>
+                <span class="chip">Animations</span>
+                <span class="chip">Accessibility</span>
+              </div>
+              <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+                <a class="project-btn" href="#" aria-label="View demo">View Demo</a>
+                <a class="project-btn" href="#" aria-label="View source">Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-scene" role="listitem" aria-label="Profile Card UI project">
+          <div class="project-card-3d" style="position:relative;">
+            <div class="layer bg-accent" aria-hidden="true"></div>
+            <div class="project-content">
+              <h3 class="project-title">Profile Card UI</h3>
+              <p class="project-desc">A compact card UI with 3D tilt and spring-like hover, ready to drop into any portfolio or team page.</p>
+              <div class="project-tags" aria-hidden="true">
+                <span class="chip">UI</span><span class="chip">CSS</span><span class="chip">Responsive</span>
+              </div>
+              <div style="display:flex; gap:0.6rem; margin-top:0.8rem;">
+                <a class="project-btn" href="#" aria-label="Demo">Demo</a>
+                <a class="project-btn" href="#" aria-label="Source code">Code</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container contact" aria-labelledby="contact-heading" style="margin-top:2.2rem;">
+      <div>
+        <h2 id="contact-heading" style="font-size:1.15rem; margin-bottom:0.6rem;">Contact</h2>
+        <div class="contact-card">
+          <p style="color:var(--muted); margin-bottom:0.6rem;">Interested in working together? Fill the form and I'll get back soon.</p>
+
+          <!-- pure-html form (no backend) -->
+          <form class="contact-form" action="#" method="post" onsubmit="return false" aria-label="Contact form">
+            <label for="name">Full name</label>
+            <input id="name" type="text" name="name" placeholder="Your name" required />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" placeholder="you@example.com" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Describe your project..." rows="6" required></textarea>
+
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <aside>
+        <div class="contact-card">
+          <h3 style="margin-top:0; margin-bottom:0.5rem;">Quick Info</h3>
+          <p style="color:var(--muted); margin:0 0 0.8rem 0;">Open to internships, freelance work, and collaborative projects. Prefer front-end roles focusing on UI & UX.</p>
+          <div style="display:flex; gap:0.5rem; flex-direction:column;">
+            <div style="font-weight:700;">Email</div><div style="color:var(--muted);">anshikawork@example.com</div>
+            <div style="height:0.6rem;"></div>
+            <div style="font-weight:700;">Location</div><div style="color:var(--muted);">India</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer container" role="contentinfo" style="margin-top:2.6rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+        <div style="font-weight:700;">© <span id="year">2025</span> Anshika Singh</div>
+        <div style="display:flex; gap:0.8rem;">
+          <a href="#" style="color:var(--muted); text-decoration:none;">LinkedIn</a>
+          <a href="#" style="color:var(--muted); text-decoration:none;">GitHub</a>
+          <a href="#" style="color:var(--muted); text-decoration:none;">Resume</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- No JS required. If you want small progressive enhancement later we can add unobtrusive JS. -->
+</body>
+</html>
